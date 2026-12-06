@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="pt-BR" data-cat="{{categoria}} {{nome}}" data-end="{{endereco}}" data-cidade="{{cidade}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{nome}} · {{cidade}}</title>
+<meta name="description" content="{{nome}}, {{categoria}} em {{cidade}}. Fale pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Modelo "Institucional Claro": layout do "Site Institucional" (Figma Flow) + regras da taste-skill. -->
+<style>
+  :root { --teal:#002229; --teal-2:#295962; --muted:#506366; --ouro:#e4bb7f; --sol:#ffef85; --creme:#fff4d3; --bg:#fff; --cinza:#f7f7f7; --linha:#e7ebeb; --zap:#1fae55; --wrap:1180px; --gut:clamp(20px,4vw,40px); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font:18px/1.55 "Geist", system-ui, sans-serif; color:var(--teal); background:var(--bg); -webkit-font-smoothing:antialiased; }
+  img { display:block; width:100%; height:100%; object-fit:cover; }
+  a { color:inherit; }
+  [data-need=""], a[href=""] { display:none !important; }
+  .wrap { max-width:var(--wrap); margin:0 auto; padding:0 var(--gut); }
+  h1, h2, h3 { font-weight:600; letter-spacing:-.025em; line-height:1.08; text-wrap:balance; }
+  .tag { display:inline-block; padding:6px 14px; border-radius:99px; background:var(--creme); color:#7a5a1f; font-size:13px; font-weight:500; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; height:54px; padding:0 26px; border-radius:99px; font:600 16px/1 "Geist", sans-serif; text-decoration:none; border:0; transition:transform .18s, box-shadow .2s, background-color .2s; }
+  .btn:hover { transform:translateY(-2px); box-shadow:0 12px 26px -14px rgba(0,34,41,.55); }
+  .btn:active { transform:translateY(0) scale(.98); box-shadow:none; }
+  .btn-zap { background:var(--zap); color:#fff; }
+  .btn-claro { background:#fff; color:var(--teal); }
+  .btn-sol { background:var(--sol); color:var(--teal); }
+  .btn svg { width:20px; height:20px; flex:none; }
+
+  /* topo de vidro */
+  .nav { position:fixed; top:18px; left:0; right:0; z-index:9; transition:top .3s; }
+  .nav .pill { max-width:860px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:18px; padding:8px 8px 8px 12px; border-radius:99px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); color:#fff; transition:background-color .3s, color .3s, border-color .3s; }
+  .nav.rolou .pill { background:rgba(255,255,255,.92); color:var(--teal); border-color:var(--linha); box-shadow:0 10px 30px -18px rgba(0,34,41,.5); }
+  .marca { display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:600; font-size:15px; min-width:0; }
+  .marca b { flex:none; width:38px; height:38px; border-radius:50%; display:grid; place-items:center; background:var(--sol); color:var(--teal); font-size:14px; }
+  .marca span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:220px; }
+  .links { display:flex; gap:22px; font-size:14px; }
+  .links a { text-decoration:none; opacity:.85; } .links a:hover { opacity:1; text-decoration:underline; text-underline-offset:4px; }
+  .nav .btn { height:42px; padding:0 18px; font-size:14px; }
+
+  /* abertura */
+  .hero { position:relative; min-height:100svh; display:grid; place-items:center; text-align:center; color:#fff; overflow:hidden; border-radius:0 0 36px 36px; }
+  .hero .fundo { position:absolute; inset:0; background:center/cover no-repeat; transform:scale(1.06); animation:aprox 2s cubic-bezier(.2,.7,.2,1) forwards; }
+  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,34,41,.55) 0%, rgba(0,34,41,.35) 45%, rgba(0,34,41,.85) 100%); }
+  .hero .wrap { position:relative; z-index:1; padding-top:120px; padding-bottom:140px; }
+  .hero .tag { background:rgba(255,255,255,.16); color:#fff; border:1px solid rgba(255,255,255,.3); }
+  .hero h1 { font-size:clamp(42px,6.4vw,84px); margin:22px auto 20px; max-width:14ch; }
+  .hero .lead { font-size:clamp(17px,1.5vw,20px); opacity:.9; max-width:52ch; margin:0 auto; }
+  .hero .acoes { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:34px; }
+  .faixa-info { position:absolute; left:0; right:0; bottom:0; z-index:1; background:rgba(0,34,41,.72); backdrop-filter:blur(8px); }
+  .faixa-info ul { list-style:none; display:flex; flex-wrap:wrap; justify-content:center; gap:10px 36px; padding:18px var(--gut); font-size:15px; }
+  .faixa-info li { display:flex; align-items:center; gap:8px; }
+  .faixa-info svg { width:18px; height:18px; color:var(--sol); }
+
+  /* faixa corrida */
+  .marquee { background:var(--sol); overflow:hidden; white-space:nowrap; margin-top:-36px; padding:52px 0 16px; position:relative; z-index:-1; }
+  .marquee > div { display:inline-flex; gap:22px; align-items:center; animation:corre 40s linear infinite; font-weight:600; font-size:15px; text-transform:uppercase; letter-spacing:.04em; }
+  .marquee i { font-style:normal; color:#b8892f; }
+
+  section { padding:clamp(72px,9vw,120px) 0; }
+  .centro { text-align:center; }
+  .centro h2 { margin:16px auto 14px; max-width:20ch; }
+  h2 { font-size:clamp(32px,3.8vw,50px); }
+  .sub { color:var(--muted); max-width:56ch; }
+  .centro .sub { margin:0 auto; }
+
+  /* sobre */
+  .sobre .grade { display:grid; grid-template-columns:1fr 1.05fr; gap:clamp(32px,6vw,80px); align-items:center; }
+  .sobre h2 { margin:16px 0 20px; }
+  .sobre .sub + .sub { margin-top:14px; }
+  .sobre .foto { aspect-ratio:5/4; border-radius:28px; overflow:hidden; }
+  .sobre .foto img { transition:transform .7s cubic-bezier(.2,.7,.2,1); } .sobre .foto:hover img { transform:scale(1.03); }
+
+  /* serviços em faixa dourada */
+  .servicos { background:linear-gradient(160deg, var(--ouro) 0%, var(--sol) 100%); border-radius:36px; margin:0 clamp(8px,1.5vw,20px); }
+  .cards { list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:44px; }
+  .card { background:#fffdf6; border-radius:20px; padding:24px; transition:transform .2s, box-shadow .2s; }
+  .card:hover { transform:translateY(-2px); box-shadow:0 16px 30px -20px rgba(0,34,41,.5); }
+  .card .ic { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:var(--sol); margin-bottom:22px; }
+  .card .ic svg { width:20px; height:20px; }
+  .card h3 { font-size:20px; margin-bottom:8px; }
+  .card p { font-size:15px; color:var(--muted); }
+  .polaroids { display:flex; justify-content:center; margin-top:56px; }
+  .polaroids figure { width:min(30%,300px); background:#fff; padding:10px 10px 36px; border-radius:10px; box-shadow:0 20px 40px -24px rgba(0,34,41,.6); transition:transform .3s; }
+  .polaroids figure div { aspect-ratio:1; overflow:hidden; border-radius:4px; }
+  .polaroids figure:nth-child(1) { transform:rotate(-5deg) translateY(10px); }
+  .polaroids figure:nth-child(2) { transform:rotate(2deg); margin:0 -16px; z-index:1; }
+  .polaroids figure:nth-child(3) { transform:rotate(6deg) translateY(14px); }
+  .polaroids figure:hover { transform:rotate(0) translateY(-6px); z-index:2; }
+
+  /* avaliações */
+  .avalia .grade { display:grid; grid-template-columns:1.2fr .8fr; gap:48px; align-items:center; }
+  .selo { width:min(300px,70vw); aspect-ratio:1; margin:0 auto; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff6c4, var(--sol) 45%, var(--ouro)); display:grid; place-items:center; text-align:center; box-shadow:0 30px 60px -30px rgba(122,90,31,.7); }
+  .selo small { display:block; font-size:15px; font-weight:600; }
+  .selo b { display:block; font-size:72px; line-height:1; margin:6px 0; letter-spacing:-.03em; }
+  .selo span { font-size:15px; }
+  .estrelas { color:#e0a21a; letter-spacing:2px; }
+  .avalia h2 { margin:16px 0 18px; }
+  .avalia a.link { display:inline-block; margin-top:26px; font-weight:600; text-decoration:none; border-bottom:2px solid var(--sol); }
+
+  /* visita */
+  .visita { background:var(--cinza); }
+  .visita .grade { display:grid; grid-template-columns:1fr 1fr; gap:clamp(32px,6vw,80px); align-items:center; }
+  .visita h2 { margin:16px 0 22px; }
+  .lista-ok { list-style:none; display:grid; gap:14px; margin:6px 0 30px; }
+  .lista-ok li { display:flex; gap:12px; align-items:flex-start; }
+  .lista-ok svg { flex:none; width:22px; height:22px; margin-top:2px; color:var(--zap); }
+  .lista-ok b { font-weight:600; }
+  .visita .foto { aspect-ratio:4/5; border-radius:28px; overflow:hidden; }
+
+  /* vantagens */
+  .vantagens .cards { margin-top:40px; }
+  .vantagens .card { background:var(--teal); color:#fff; }
+  .vantagens .card p { color:rgba(255,255,255,.72); }
+  .vantagens .card .ic { background:var(--sol); color:var(--teal); }
+
+  /* chamada final */
+  .chamada { padding-top:0; }
+  .chamada .caixa { position:relative; overflow:hidden; border-radius:36px; color:#fff; text-align:center; padding:clamp(64px,8vw,110px) var(--gut); }
+  .chamada .fundo { position:absolute; inset:0; background:center/cover no-repeat; }
+  .chamada .caixa::after { content:""; position:absolute; inset:0; background:rgba(0,34,41,.78); }
+  .chamada .caixa > * { position:relative; z-index:1; }
+  .chamada h2 { max-width:18ch; margin:0 auto 14px; }
+  .chamada p { opacity:.85; margin-bottom:30px; }
+
+  footer { background:var(--teal); color:rgba(255,255,255,.8); padding:44px 0 40px; font-size:15px; }
+  footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:18px 40px; }
+  footer strong { color:#fff; font-size:18px; display:block; margin-bottom:6px; }
+  footer a { text-decoration:none; } footer a:hover { text-decoration:underline; }
+  footer .credito { flex-basis:100%; font-size:13px; opacity:.6; padding-top:18px; border-top:1px solid rgba(255,255,255,.12); }
+
+  .barra { display:none; }
+
+  @media (prefers-reduced-motion:no-preference) {
+    .m-in { opacity:0; transform:translateY(18px); animation:entra .9s cubic-bezier(.2,.7,.2,1) forwards; }
+    .m-in:nth-child(2) { animation-delay:.1s } .m-in:nth-child(3) { animation-delay:.2s } .m-in:nth-child(4) { animation-delay:.3s }
+    .revela { opacity:0; transform:translateY(26px); transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+    .revela.vis { opacity:1; transform:none; }
+  }
+  @media (prefers-reduced-motion:reduce) { .marquee > div, .hero .fundo { animation:none; transform:none; } }
+  @keyframes entra { to { opacity:1; transform:none; } }
+  @keyframes aprox { to { transform:scale(1); } }
+  @keyframes corre { to { transform:translateX(-50%); } }
+
+  @media (max-width:900px) {
+    .links, .nav .btn { display:none; }
+    .nav { top:12px; padding:0 12px; }
+    .sobre .grade, .avalia .grade, .visita .grade { grid-template-columns:1fr; }
+    .cards { grid-template-columns:1fr 1fr; }
+    .visita .foto { aspect-ratio:4/3; order:-1; }
+    .faixa-info ul { gap:8px 18px; font-size:13px; padding:14px var(--gut); }
+    body { padding-bottom:84px; }
+    .barra { display:flex; gap:10px; position:fixed; left:0; right:0; bottom:0; z-index:9; padding:12px var(--gut) calc(12px + env(safe-area-inset-bottom)); background:#fff; border-top:1px solid var(--linha); }
+    .barra .btn { flex:1; height:50px; }
+  }
+  @media (max-width:520px) { .cards { grid-template-columns:1fr; } .polaroids figure { width:32%; padding:6px 6px 20px; } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="pill">
+    <a class="marca" href="#"><b>{{iniciais}}</b><span>{{nome}}</span></a>
+    <nav class="links" aria-label="Seções">
+      <a href="#sobre">Sobre</a><a href="#servicos" data-t="sec-servicos">Serviços</a><a href="#avaliacoes" data-need="{{nota}}">Avaliações</a><a href="#visita">Onde fica</a>
+    </nav>
+    <a class="btn btn-zap js-zap" href="{{whatsapp_link}}" target="_blank" rel="noopener"><span data-t="cta">Chamar no WhatsApp</span></a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding:0">
+    <div class="fundo js-fundo" data-i="0"></div>
+    <div class="wrap">
+      <span class="tag m-in"><span>{{categoria}}</span> · <span class="js-bairro">{{cidade}}</span></span>
+      <h1 class="m-in">{{nome}}</h1>
+      <p class="lead m-in" data-t="lead">Atendimento de perto, de quem conhece {{cidade}}. Fale com a gente pelo WhatsApp.</p>
+      <div class="acoes m-in">
+        <a class="btn btn-zap js-zap" href="{{whatsapp_link}}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.4-5.1-4.6-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.2 1.5Z"/></svg><span data-t="cta">Chamar no WhatsApp</span></a>
+        <a class="btn btn-claro" href="{{maps_link}}" target="_blank" rel="noopener">Ver no mapa</a>
+      </div>
+    </div>
+    <div class="faixa-info">
+      <ul>
+        <li data-need="{{nota}}"><span class="estrelas">★</span> {{nota}} no Google</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Atendimento pelo WhatsApp</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg> <span class="js-local">{{cidade}}</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Horário combinado</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="js-marquee"></div></div>
+
+  <section class="sobre" id="sobre">
+    <div class="wrap grade">
+      <div class="revela">
+        <span class="tag">Sobre</span>
+        <h2>Prazer, {{nome}}</h2>
+        <p class="sub" data-t="sobre">Atendimento de perto, de quem conhece a cidade e os clientes pelo nome.</p>
+        <p class="sub">Estamos em <span class="js-local">{{cidade}}</span>. Mande uma mensagem e a gente responde por lá.</p>
+      </div>
+      <div class="foto revela"><img class="js-foto" data-i="1" alt="" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="servicos" id="servicos">
+    <div class="wrap centro">
+      <span class="tag revela" data-t="sec-servicos">Serviços</span>
+      <h2 class="revela" data-t="titulo-servicos">O que você encontra aqui</h2>
+      <ul class="cards js-lista revela" style="text-align:left">
+        <template><li class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg></div><h3 data-s="t"></h3><p data-s="d"></p></li></template>
+      </ul>
+      <div class="polaroids revela">
+        <figure><div><img class="js-foto" data-i="1" alt="" loading="lazy"></div></figure>
+        <figure><div><img class="js-foto" data-i="2" alt="" loading="lazy"></div></figure>
+        <figure><div><img class="js-foto" data-i="3" alt="" loading="lazy"></div></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="avalia" id="avaliacoes" data-need="{{nota}}">
+    <div class="wrap grade">
+      <div class="revela">
+        <span class="tag">Avaliações</span>
+        <h2>{{avaliacoes}} clientes já avaliaram a gente no Google</h2>
+        <p class="sub">A nota vem de quem já foi atendido aqui. Leia o que as pessoas escreveram e tire a sua conclusão.</p>
+        <a class="link" href="{{maps_link}}" target="_blank" rel="noopener">Ler as avaliações no Google</a>
+      </div>
+      <div class="selo revela"><div><small>Nota no Google</small><b>{{nota}}</b><span class="estrelas">★★★★★</span></div></div>
+    </div>
+  </section>
+
+  <section class="visita" id="visita" data-need="{{endereco}}">
+    <div class="wrap grade">
+      <div class="foto revela"><img class="js-foto" data-i="2" alt="" loading="lazy"></div>
+      <div class="revela">
+        <span class="tag">Onde fica</span>
+        <h2>Venha até a gente em <span class="js-bairro">{{cidade}}</span></h2>
+        <ul class="lista-ok">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><span><b>Endereço:</b> {{endereco}}</span></li>
+          <li data-need="{{telefone}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><span><b>Telefone:</b> <a class="js-tel" href="#">{{telefone}}</a></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><span><b>Atendimento:</b> resposta pelo WhatsApp</span></li>
+        </ul>
+        <a class="btn btn-sol" href="{{maps_link}}" target="_blank" rel="noopener">Abrir no Google Maps</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="vantagens">
+    <div class="wrap centro">
+      <span class="tag revela">Vantagens</span>
+      <h2 class="revela">Por que escolher a gente</h2>
+      <ul class="cards revela" style="text-align:left">
+        <li class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Resposta rápida</h3><p>Fale pelo WhatsApp e tire a sua dúvida antes de vir.</p></li>
+        <li class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Horário combinado</h3><p>Você escolhe a melhor hora e a gente se organiza.</p></li>
+        <li class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>Fácil de chegar</h3><p>Abra o mapa e chegue sem erro em <span class="js-bairro">{{cidade}}</span>.</p></li>
+        <li class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7-6.2-3.6-6.2 3.6 1.4-7L2 9.3l7-.8z"/></svg></div><h3>Bem avaliado</h3><p>Veja no Google o que os clientes dizem.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="chamada">
+    <div class="wrap">
+      <div class="caixa revela">
+        <div class="fundo js-fundo" data-i="3"></div>
+        <h2>Fale com {{nome}} agora</h2>
+        <p>Resposta pelo WhatsApp, no horário de atendimento.</p>
+        <a class="btn btn-sol js-zap" href="{{whatsapp_link}}" target="_blank" rel="noopener"><span data-t="cta">Chamar no WhatsApp</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>{{nome}}</strong><span>{{categoria}} · {{cidade}}</span></div>
+    <div data-need="{{endereco}}">{{endereco}}</div>
+    <div><a href="{{maps_link}}" target="_blank" rel="noopener">Google Maps</a> · <a class="js-zap" href="{{whatsapp_link}}" target="_blank" rel="noopener">WhatsApp</a></div>
+    <p class="credito">© {{ano}} {{nome}} · Fotos ilustrativas: StockSnap (CC0)</p>
+  </div>
+</footer>
+
+<div class="barra">
+  <a class="btn btn-zap js-zap" href="{{whatsapp_link}}" target="_blank" rel="noopener"><span data-t="cta">Chamar no WhatsApp</span></a>
+  <a class="btn btn-claro" href="{{maps_link}}" target="_blank" rel="noopener" style="flex:none;border:1px solid var(--linha)">Mapa</a>
+</div>
+<!--RAMOS-->
+</body>
+</html>

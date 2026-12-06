@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR" data-cat="{{categoria}} {{nome}}" data-end="{{endereco}}" data-cidade="{{cidade}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{nome}} · {{cidade}}</title>
+<meta name="description" content="{{nome}}, {{categoria}} em {{cidade}}. Peça orçamento pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Modelo "Serviço Azul": layout "Varal sob medida" (9:842, memória LIVO) + regras da taste-skill. -->
+<style>
+  :root { --marinho:#02387a; --azul:#2f5c91; --ciano:#2acaf5; --claro:#f5f9f9; --cinza:#f0f0f0; --txt:#343434; --muted:#5f6670; --zap:#1fae55; --wrap:1180px; --gut:clamp(20px,4vw,40px); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font:16px/1.6 "Inter", system-ui, sans-serif; color:var(--txt); background:#fff; -webkit-font-smoothing:antialiased; }
+  img { display:block; width:100%; height:100%; object-fit:cover; }
+  a { color:inherit; }
+  [data-need=""], a[href=""] { display:none !important; }
+  .wrap { max-width:var(--wrap); margin:0 auto; padding:0 var(--gut); }
+  h1, h2, h3 { font-weight:700; letter-spacing:-.025em; line-height:1.1; text-wrap:balance; color:var(--marinho); }
+  h2 { font-size:clamp(30px,3.6vw,46px); }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; height:54px; padding:0 26px; border-radius:6px; font:700 15px/1 "Inter", sans-serif; text-transform:uppercase; letter-spacing:.03em; text-decoration:none; transition:transform .18s, box-shadow .2s, background-color .2s; }
+  .btn:hover { transform:translateY(-2px); box-shadow:0 14px 26px -14px rgba(2,56,122,.55); }
+  .btn:active { transform:translateY(0) scale(.98); box-shadow:none; }
+  .btn-ciano { background:var(--ciano); color:#022a5c; }
+  .btn-marinho { background:var(--marinho); color:#fff; }
+  .btn-linha { border:2px solid var(--marinho); color:var(--marinho); }
+  .btn svg { width:20px; height:20px; }
+
+  header { position:sticky; top:0; z-index:9; background:var(--marinho); color:#fff; }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; height:74px; gap:16px; }
+  .marca { display:flex; align-items:center; gap:12px; text-decoration:none; font-weight:800; font-size:17px; min-width:0; }
+  .marca b { flex:none; width:40px; height:40px; border-radius:6px; background:#fff; color:var(--marinho); display:grid; place-items:center; font-size:15px; }
+  .marca span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  nav { display:flex; gap:26px; font-size:14px; font-weight:500; }
+  nav a { text-decoration:none; opacity:.85; } nav a:hover { opacity:1; }
+  header .btn { height:42px; font-size:13px; padding:0 18px; }
+
+  .hero { background:linear-gradient(180deg, var(--claro), #fff); }
+  .hero .wrap { display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(32px,5vw,64px); align-items:center; padding-top:clamp(48px,7vw,96px); padding-bottom:clamp(90px,10vw,140px); }
+  .etiqueta { display:inline-flex; align-items:center; gap:8px; background:#e6f7fd; color:var(--azul); font-weight:600; font-size:13px; padding:7px 12px; border-radius:6px; }
+  .hero h1 { font-size:clamp(40px,5.2vw,68px); margin:20px 0 18px; }
+  .hero .lead { font-size:19px; color:var(--muted); max-width:44ch; }
+  .hero .acoes { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
+  .hero .foto { position:relative; aspect-ratio:5/4; border-radius:12px; overflow:hidden; }
+  .hero .foto::after { content:""; position:absolute; inset:auto 0 0 0; height:8px; background:var(--ciano); }
+  .numero { display:flex; align-items:center; gap:14px; margin-top:30px; }
+  .numero b { font-size:40px; font-weight:800; color:var(--marinho); line-height:1; }
+  .numero span { color:var(--muted); font-size:14px; line-height:1.3; }
+
+  .destaques { margin-top:-70px; position:relative; z-index:2; }
+  .destaques ul { list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .destaques li { background:#fff; border-radius:12px; padding:28px; box-shadow:0 24px 50px -28px rgba(2,56,122,.35); border-top:4px solid var(--ciano); transition:transform .2s; }
+  .destaques li:hover { transform:translateY(-3px); }
+  .destaques h3 { font-size:19px; margin-bottom:6px; }
+  .destaques p { color:var(--muted); font-size:15px; }
+
+  section { padding:clamp(72px,9vw,120px) 0; }
+  .sobre .grade { display:grid; grid-template-columns:1fr 1fr; gap:0; align-items:center; }
+  .sobre .foto { aspect-ratio:1; border-radius:12px; overflow:hidden; }
+  .sobre .cartao { background:#fff; border-radius:12px; padding:clamp(28px,4vw,52px); margin-left:-60px; box-shadow:0 30px 60px -36px rgba(2,56,122,.45); position:relative; }
+  .sobre .cartao b.logo { width:52px; height:52px; border-radius:8px; background:var(--marinho); color:#fff; display:grid; place-items:center; font-size:18px; margin-bottom:20px; }
+  .sobre h2 { margin-bottom:16px; }
+  .sobre p { color:var(--muted); }
+  .sobre p + p { margin-top:12px; }
+
+  .servicos { background:var(--claro); }
+  .centro { text-align:center; }
+  .centro h2 { margin:10px auto 14px; max-width:22ch; }
+  .sobretitulo { font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--ciano); }
+  .grid-serv { list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:44px; text-align:left; }
+  .grid-serv li { background:#fff; border-radius:12px; overflow:hidden; transition:transform .2s, box-shadow .2s; }
+  .grid-serv li:hover { transform:translateY(-3px); box-shadow:0 20px 40px -26px rgba(2,56,122,.5); }
+  .grid-serv .img { aspect-ratio:4/3; overflow:hidden; }
+  .grid-serv .img img { transition:transform .6s; } .grid-serv li:hover .img img { transform:scale(1.03); }
+  .grid-serv div.t { padding:18px 20px 22px; }
+  .grid-serv h3 { font-size:18px; margin-bottom:6px; }
+  .grid-serv p { font-size:14px; color:var(--muted); }
+
+  .garantia .grade { display:grid; grid-template-columns:auto 1fr; gap:clamp(32px,6vw,80px); align-items:center; }
+  .circulo { width:min(280px,60vw); aspect-ratio:1; border-radius:50%; border:3px dashed var(--ciano); display:grid; place-items:center; text-align:center; color:var(--marinho); }
+  .circulo b { display:block; font-size:72px; font-weight:800; line-height:1; }
+  .circulo span { font-size:14px; font-weight:600; text-transform:uppercase; letter-spacing:.1em; }
+  .garantia p { color:var(--muted); margin:14px 0 26px; max-width:50ch; }
+
+  .contato { background:var(--marinho); color:#fff; }
+  .contato h2 { color:#fff; }
+  .contato .grade { display:grid; grid-template-columns:1.2fr 1fr; gap:40px; align-items:center; }
+  .contato dl { display:grid; gap:14px; margin-top:22px; }
+  .contato dt { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--ciano); font-weight:700; }
+  .contato dd { color:rgba(255,255,255,.85); }
+  .contato .acoes { display:flex; flex-direction:column; gap:12px; align-items:flex-start; }
+  .contato .btn-linha { border-color:#fff; color:#fff; }
+
+  footer { background:#012655; color:rgba(255,255,255,.6); font-size:13px; padding:24px 0; }
+  footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+
+  .barra { display:none; }
+  @media (prefers-reduced-motion:no-preference) {
+    .m-in { opacity:0; transform:translateY(18px); animation:entra .8s cubic-bezier(.2,.7,.2,1) forwards; }
+    .m-in:nth-child(2) { animation-delay:.08s } .m-in:nth-child(3) { animation-delay:.16s } .m-in:nth-child(4) { animation-delay:.24s } .m-in:nth-child(5) { animation-delay:.32s }
+    .revela { opacity:0; transform:translateY(24px); transition:opacity .8s, transform .8s cubic-bezier(.2,.7,.2,1); }
+    .revela.vis { opacity:1; transform:none; }
+  }
+  @keyframes entra { to { opacity:1; transform:none; } }
+  @media (max-width:900px) {
+    nav, header .btn { display:none; }
+    .hero .wrap, .sobre .grade, .garantia .grade, .contato .grade { grid-template-columns:1fr; }
+    .hero .foto { order:-1; }
+    .destaques ul { grid-template-columns:1fr; }
+    .sobre .cartao { margin:-40px 16px 0; }
+    .grid-serv { grid-template-columns:1fr 1fr; }
+    .circulo { margin:0 auto; }
+    body { padding-bottom:84px; }
+    .barra { display:flex; gap:10px; position:fixed; left:0; right:0; bottom:0; z-index:9; padding:12px var(--gut) calc(12px + env(safe-area-inset-bottom)); background:#fff; border-top:1px solid var(--cinza); }
+    .barra .btn { flex:1; height:50px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="marca" href="#"><b>{{iniciais}}</b><span>{{nome}}</span></a>
+    <nav aria-label="Seções"><a href="#sobre">A empresa</a><a href="#servicos" data-t="sec-servicos">Serviços</a><a href="#garantia">Garantia</a><a href="#contato">Contato</a></nav>
+    <a class="btn btn-ciano js-zap" href="{{whatsapp_link}}" target="_blank" rel="noopener"><span data-t="cta">Pedir orçamento</span></a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding:0">
+    <div class="wrap">
+      <div>
+        <span class="etiqueta m-in"><span>{{categoria}}</span> · <span class="js-bairro">{{cidade}}</span></span>
+        <h1 class="m-in">{{nome}}</h1>
+        <p class="lead m-in" data-t="lead">Serviço bem feito, no prazo combinado. Peça o seu orçamento pelo WhatsApp.</p>
+        <div class="acoes m-in">
+          <a class="btn btn-ciano js-zap" href="{{whatsapp_link}}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.4-5.1-4.6-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.2 1.5Z"/></svg><span data-t="cta">Pedir orçamento</span></a>
+          <a class="btn btn-linha" href="{{maps_link}}" target="_blank" rel="noopener">Ver no mapa</a>
+        </div>
+        <div class="numero m-in" data-need="{{nota}}"><b>{{nota}}</b><span>nota no Google<br>{{avaliacoes}} avaliações</span></div>
+      </div>
+      <div class="foto"><img class="js-foto" data-i="0" alt="" fetchpriority="high"></div>
+    </div>
+  </section>
+
+  <div class="destaques wrap">
+    <ul class="revela">
+      <li><h3>Orçamento rápido</h3><p>Mande uma foto pelo WhatsApp e receba o valor.</p></li>
+      <li><h3>Prazo combinado</h3><p>Você sabe o dia e o horário antes de fechar.</p></li>
+      <li><h3>Perto de você</h3><p>Atendimento em <span class="js-local">{{cidade}}</span>.</p></li>
+    </ul>
+  </div>
+
+  <section class="sobre" id="sobre">
+    <div class="wrap grade">
+      <div class="foto revela"><img class="js-foto" data-i="1" alt="" loading="lazy"></div>
+      <div class="cartao revela">
+        <b class="logo">{{iniciais}}</b>
+        <h2>Quem é {{nome}}</h2>
+        <p data-t="sobre">Atendimento de perto, de quem conhece a cidade e os clientes pelo nome.</p>
+        <p>Fale com a gente pelo WhatsApp e tire a sua dúvida antes de fechar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="servicos" id="servicos">
+    <div class="wrap centro">
+      <p class="sobretitulo revela" data-t="sec-servicos">Serviços</p>
+      <h2 class="revela" data-t="titulo-servicos">O que a gente resolve</h2>
+      <ul class="grid-serv js-lista revela"><template><li><div class="img"><img class="js-foto-item" alt="" loading="lazy"></div><div class="t"><h3 data-s="t"></h3><p data-s="d"></p></div></li></template></ul>
+    </div>
+  </section>
+
+  <section class="garantia" id="garantia" data-need="{{nota}}">
+    <div class="wrap grade">
+      <div class="circulo revela"><div><b>{{nota}}</b><span>★★★★★ no Google</span></div></div>
+      <div class="revela">
+        <p class="sobretitulo">Quem já contratou</p>
+        <h2 style="margin-top:10px">{{avaliacoes}} clientes avaliaram o nosso serviço</h2>
+        <p>A nota vem de quem já contratou. Leia as avaliações no Google Maps e tire a sua conclusão.</p>
+        <a class="btn btn-marinho" href="{{maps_link}}" target="_blank" rel="noopener">Ler avaliações</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contato" id="contato">
+    <div class="wrap grade">
+      <div class="revela">
+        <h2>Peça o seu orçamento agora</h2>
+        <dl>
+          <div data-need="{{endereco}}"><dt>Endereço</dt><dd>{{endereco}}</dd></div>
+          <div data-need="{{telefone}}"><dt>Telefone</dt><dd><a class="js-tel" href="#">{{telefone}}</a></dd></div>
+        </dl>
+      </div>
+      <div class="acoes revela">
+        <a class="btn btn-ciano js-zap" href="{{whatsapp_link}}" target="_blank" rel="noopener"><span data-t="cta">Pedir orçamento</span></a>
+        <a class="btn btn-linha" href="{{maps_link}}" target="_blank" rel="noopener">Abrir no Google Maps</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© {{ano}} {{nome}} · {{cidade}}</span><span>Fotos: Google Maps e StockSnap (CC0)</span></div></footer>
+<div class="barra"><a class="btn btn-ciano js-zap" href="{{whatsapp_link}}" target="_blank" rel="noopener"><span data-t="cta">Orçamento</span></a><a class="btn btn-linha" href="{{maps_link}}" target="_blank" rel="noopener" style="flex:none">Mapa</a></div>
+<!--RAMOS-->
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="pt-BR" data-cat="{{categoria}} {{nome}}" data-end="{{endereco}}" data-cidade="{{cidade}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{nome}} · {{cidade}}</title>
+<meta name="description" content="{{nome}}, {{categoria}} em {{cidade}}. Fale pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wght@8..144,500;8..144,600&family=Roboto+Slab:wght@300;400;500&display=swap" rel="stylesheet">
+<!-- Modelo "Premium Vinho": layout da "Rabelo e Valença" (Figma Flow) + regras da taste-skill. -->
+<style>
+  :root { --vinho:#260a0c; --vinho-2:#3a1114; --vinho-3:#582121; --rosa:#915353; --creme:#ebe8e3; --papel:#f9f6f1; --tinta:#2b1d1e; --muted:#5e4e4f; --ouro:linear-gradient(135deg,#a8802e 0%,#f0d9a0 45%,#c9a45c 70%,#8f6a22 100%); --ouro-s:#c9a45c; --zap:#18a149; --wrap:1180px; --gut:clamp(20px,4vw,40px); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font:300 18px/1.6 "Roboto Slab", Georgia, serif; color:var(--tinta); background:var(--creme); -webkit-font-smoothing:antialiased; }
+  img { display:block; width:100%; height:100%; object-fit:cover; }
+  a { color:inherit; }
+  [data-need=""], a[href=""] { display:none !important; }
+  .wrap { max-width:var(--wrap); margin:0 auto; padding:0 var(--gut); }
+  h1, h2, h3 { font-family:"Roboto Serif", Georgia, serif; font-weight:600; letter-spacing:-.02em; line-height:1.1; text-wrap:balance; }
+  h2 { font-size:clamp(32px,3.8vw,50px); }
+  .sobretitulo { font-size:12px; letter-spacing:.24em; text-transform:uppercase; color:var(--ouro-s); font-weight:500; }
+  .mono { width:64px; height:64px; display:grid; place-items:center; font:600 26px/1 "Roboto Serif", serif; background:var(--ouro); -webkit-background-clip:text; background-clip:text; color:transparent; border:1px solid rgba(201,164,92,.5); border-radius:50%; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; height:56px; padding:0 28px; border-radius:6px; font:500 16px/1 "Roboto Slab", serif; text-decoration:none; transition:transform .18s, box-shadow .2s, filter .2s; }
+  .btn:hover { transform:translateY(-2px); box-shadow:0 14px 28px -16px rgba(0,0,0,.6); filter:brightness(1.05); }
+  .btn:active { transform:translateY(0) scale(.98); box-shadow:none; }
+  .btn-zap { background:var(--zap); color:#fff; }
+  .btn-linha { border:1px solid rgba(201,164,92,.6); color:#f3e6c8; }
+  .btn svg { width:20px; height:20px; flex:none; }
+
+  /* abertura */
+  .hero { position:relative; min-height:100svh; background:radial-gradient(120% 90% at 80% 20%, var(--vinho-3) 0%, var(--vinho) 60%); color:#f6efe9; overflow:hidden; display:grid; }
+  .hero .grade { display:grid; grid-template-columns:1.05fr .95fr; align-items:stretch; min-height:100svh; }
+  .hero .txt { display:flex; flex-direction:column; justify-content:center; padding:120px 0 90px; position:relative; z-index:2; }
+  .hero .topo { position:absolute; top:28px; left:0; right:0; display:flex; align-items:center; gap:14px; font-family:"Roboto Serif", serif; font-weight:500; letter-spacing:.06em; text-transform:uppercase; font-size:14px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:30px; }
+  .chip { display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border:1px solid rgba(201,164,92,.4); border-radius:6px; font-size:13px; background:rgba(255,255,255,.04); }
+  .chip svg { width:15px; height:15px; color:var(--ouro-s); }
+  .hero h1 { font-size:clamp(42px,5.6vw,78px); max-width:12ch; margin-bottom:24px; }
+  .hero .lead { max-width:46ch; color:rgba(246,239,233,.8); }
+  .hero .acoes { display:flex; gap:12px; flex-wrap:wrap; margin-top:36px; }
+  .hero .nota { display:flex; align-items:center; gap:12px; margin-top:26px; font-size:14px; color:rgba(246,239,233,.75); }
+  .hero .nota b { font:600 26px/1 "Roboto Serif", serif; background:var(--ouro); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero .foto { position:relative; margin-right:calc(-1 * var(--gut)); }
+  .hero .foto img { position:absolute; inset:0; -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 30%); mask-image:linear-gradient(90deg, transparent 0%, #000 30%); animation:aprox 2s cubic-bezier(.2,.7,.2,1) both; }
+  .hero .foto::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 60%, var(--vinho) 100%); }
+
+  /* faixa dourada */
+  .faixa { background:var(--ouro); color:var(--vinho); overflow:hidden; white-space:nowrap; padding:14px 0; }
+  .faixa > div { display:inline-flex; gap:22px; align-items:center; animation:corre 45s linear infinite; font:500 14px/1 "Roboto Serif", serif; text-transform:uppercase; letter-spacing:.06em; }
+  .faixa i { font-style:normal; opacity:.6; }
+
+  section { padding:clamp(76px,9vw,124px) 0; }
+  .centro { text-align:center; }
+  .centro .mono { margin:0 auto 22px; }
+  .centro h2 { max-width:22ch; margin:0 auto 14px; }
+  .sub { color:var(--muted); max-width:56ch; }
+  .centro .sub { margin:0 auto; }
+
+  /* 3 passos numerados */
+  .numerados { list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:48px; text-align:left; }
+  .numerados li { background:var(--papel); border-radius:14px; padding:30px 28px 0; display:flex; flex-direction:column; box-shadow:0 1px 0 rgba(0,0,0,.04); transition:transform .2s, box-shadow .2s; }
+  .numerados li:hover { transform:translateY(-2px); box-shadow:0 18px 34px -22px rgba(38,10,12,.45); }
+  .numerados .n { font:600 20px/1 "Roboto Serif", serif; color:var(--rosa); margin-bottom:56px; }
+  .numerados h3 { font-size:24px; margin-bottom:12px; }
+  .numerados p { color:var(--muted); font-size:16px; flex:1; }
+  .numerados .barra-v { height:22px; margin:26px 0 28px; border-radius:4px; background:linear-gradient(90deg, var(--vinho) 0%, var(--rosa) 40%, var(--vinho-3) 70%, var(--vinho) 100%); }
+  .ponte { margin:56px auto 0; max-width:40ch; font:600 clamp(22px,2.2vw,28px)/1.3 "Roboto Serif", serif; }
+  .ponte + .btn { margin-top:26px; }
+
+  /* atuação em fundo escuro */
+  .escuro { background:var(--vinho); color:#f6efe9; }
+  .escuro .sub { color:rgba(246,239,233,.72); }
+  .areas { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:48px; text-align:left; }
+  .areas li { background:var(--papel); color:var(--tinta); border-radius:14px; padding:28px; transition:transform .2s; }
+  .areas li:hover { transform:translateY(-2px); }
+  .areas .ic { width:40px; height:40px; border-radius:8px; background:var(--ouro); display:grid; place-items:center; margin-bottom:34px; color:var(--vinho); }
+  .areas .ic svg { width:20px; height:20px; }
+  .areas h3 { font-size:24px; margin-bottom:8px; }
+  .areas p { color:var(--muted); font-size:16px; }
+  .areas .destaque { background:linear-gradient(160deg, var(--vinho-2), #150406); color:#f6efe9; border:1px solid rgba(201,164,92,.35); display:flex; flex-direction:column; justify-content:center; }
+  .areas .destaque h3 { font-size:30px; margin:6px 0 12px; }
+  .areas .destaque p { color:rgba(246,239,233,.75); margin-bottom:24px; }
+  .areas .destaque .btn { align-self:flex-start; }
+
+  /* por que confiar */
+  .confiar { background:radial-gradient(100% 80% at 90% 0%, var(--vinho-3), var(--vinho) 65%); color:#f6efe9; border-radius:40px 40px 0 0; margin-top:-30px; position:relative; }
+  .motivos { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:48px; text-align:left; }
+  .motivos li { background:var(--papel); color:var(--tinta); border-radius:14px; padding:30px; display:grid; grid-template-columns:1fr auto; gap:6px 18px; }
+  .motivos h3 { font-size:26px; }
+  .motivos .n { font:600 26px/1 "Roboto Serif", serif; background:var(--ouro); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .motivos p { grid-column:1/-1; color:var(--muted); font-size:16px; margin-top:10px; }
+
+  /* visita */
+  .visita .grade { display:grid; grid-template-columns:1fr 1fr; gap:clamp(32px,6vw,80px); align-items:center; }
+  .visita h2 { margin:14px 0 22px; }
+  .visita dl { display:grid; gap:18px; margin-bottom:30px; }
+  .visita dt { font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--rosa); margin-bottom:4px; font-weight:500; }
+  .visita .foto { aspect-ratio:4/5; border-radius:18px; overflow:hidden; }
+  .visita .foto img { transition:transform .7s cubic-bezier(.2,.7,.2,1); } .visita .foto:hover img { transform:scale(1.03); }
+  .visita .btn-vinho { background:var(--vinho); color:#f6efe9; }
+
+  /* final */
+  .final { background:var(--vinho); color:#f6efe9; text-align:center; }
+  .final h2 { max-width:18ch; margin:18px auto 14px; }
+  .final p { color:rgba(246,239,233,.75); margin-bottom:32px; }
+  .final .mono { margin:0 auto; }
+
+  footer { background:#150406; color:rgba(246,239,233,.65); padding:36px 0; font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 30px; }
+  footer strong { color:#f6efe9; font-family:"Roboto Serif", serif; font-weight:500; }
+
+  .barra-m { display:none; }
+
+  @media (prefers-reduced-motion:no-preference) {
+    .m-in { opacity:0; transform:translateY(18px); animation:entra .9s cubic-bezier(.2,.7,.2,1) forwards; }
+    .m-in:nth-child(2) { animation-delay:.1s } .m-in:nth-child(3) { animation-delay:.2s } .m-in:nth-child(4) { animation-delay:.3s } .m-in:nth-child(5) { animation-delay:.4s }
+    .revela { opacity:0; transform:translateY(26px); transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+    .revela.vis { opacity:1; transform:none; }
+  }
+  @media (prefers-reduced-motion:reduce) { .faixa > div, .hero .foto img { animation:none; } }
+  @keyframes entra { to { opacity:1; transform:none; } }
+  @keyframes aprox { from { transform:scale(1.06); } to { transform:scale(1); } }
+  @keyframes corre { to { transform:translateX(-50%); } }
+
+  @media (max-width:900px) {
+    .hero .grade { grid-template-columns:1fr; min-height:0; }
+    .hero .foto { order:-1; aspect-ratio:4/3; margin:0 calc(-1 * var(--gut)); }
+    .hero .foto img { -webkit-mask-image:none; mask-image:none; }
+    .hero .txt { padding:28px 0 64px; }
+    .hero .topo { position:static; margin-bottom:22px; }
+    .numerados, .areas, .motivos, .visita .grade { grid-template-columns:1fr; }
+    .numerados .n { margin-bottom:28px; }
+    .visita .foto { aspect-ratio:4/3; }
+    body { padding-bottom:84px; }
+    .barra-m { display:flex; gap:10px; position:fixed; left:0; right:0; bottom:0; z-index:9; padding:12px var(--gut) calc(12px + env(safe-area-inset-bottom)); background:var(--vinho); border-top:1px solid rgba(201,164,92,.3); }
+    .barra-m .btn { flex:1; height:50px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero" style="padding:0">
+    <div class="wrap grade">
+      <div class="txt">
+        <div class="topo"><span class="mono" style="width:44px;height:44px;font-size:18px">{{iniciais}}</span><span>{{nome}}</span></div>
+        <div class="chips m-in">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="js-local">{{cidade}}</span></span>
+          <span class="chip" data-need="{{telefone}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>{{telefone}} · WhatsApp</span>
+        </div>
+        <h1 class="m-in">{{nome}}</h1>
+        <p class="lead m-in" data-t="lead">Atendimento de perto, de quem conhece {{cidade}}. Fale com a gente pelo WhatsApp.</p>
+        <div class="acoes m-in">
+          <a class="btn btn-zap js-zap" href="{{whatsapp_link}}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.4-5.1-4.6-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.2 1.5Z"/></svg><span data-t="cta">Chamar no WhatsApp</span></a>
+          <a class="btn btn-linha" href="{{maps_link}}" target="_blank" rel="noopener">Como chegar</a>
+        </div>
+        <p class="nota m-in" data-need="{{nota}}"><b>{{nota}}</b><span>no Google, com {{avaliacoes}} avaliações</span></p>
+      </div>
+      <div class="foto"><img class="js-foto" data-i="0" alt="" fetchpriority="high"></div>
+    </div>
+  </section>
+
+  <div class="faixa" aria-hidden="true"><div class="js-marquee"></div></div>
+
+  <section class="passos">
+    <div class="wrap centro">
+      <div class="mono revela">{{iniciais}}</div>
+      <h2 class="revela">Você não precisa resolver isso sozinho</h2>
+      <p class="sub revela" data-t="sobre">Atendimento de perto, de quem conhece a cidade e os clientes pelo nome.</p>
+      <ol class="numerados js-lista revela" data-max="3">
+        <template><li><span class="n" data-s="n"></span><h3 data-s="t"></h3><p data-s="d"></p><span class="barra-v"></span></li></template>
+      </ol>
+      <p class="ponte revela">A parte mais difícil é dar o primeiro passo. É aí que {{nome}} entra.</p>
+      <a class="btn btn-zap js-zap revela" href="{{whatsapp_link}}" target="_blank" rel="noopener"><span data-t="cta">Chamar no WhatsApp</span></a>
+    </div>
+  </section>
+
+  <section class="escuro" id="servicos">
+    <div class="wrap centro">
+      <p class="sobretitulo revela" data-t="sec-servicos">Serviços</p>
+      <h2 class="revela" style="margin-top:14px" data-t="titulo-servicos">O que você encontra aqui</h2>
+      <ul class="areas js-lista revela">
+        <template><li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></div><h3 data-s="t"></h3><p data-s="d"></p></li></template>
+      </ul>
+      <ul class="areas revela" style="grid-template-columns:1fr;margin-top:16px">
+        <li class="destaque"><span class="mono" style="width:48px;height:48px;font-size:20px">{{iniciais}}</span><h3>Não sabe por onde começar?</h3><p>Conte a sua situação sem compromisso. A gente responde pelo WhatsApp e explica o caminho.</p><a class="btn btn-zap js-zap" href="{{whatsapp_link}}" target="_blank" rel="noopener">Falar pelo WhatsApp</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="confiar">
+    <div class="wrap centro">
+      <p class="sobretitulo revela">Por que nos escolher</p>
+      <h2 class="revela" style="margin-top:14px">Por que confiar em {{nome}}</h2>
+      <ul class="motivos revela">
+        <li><h3>Você fala direto com a gente</h3><span class="n">01</span><p>Sem intermediário: quem atende é quem resolve.</p></li>
+        <li><h3>Tudo explicado de forma simples</h3><span class="n">02</span><p>Cada passo em palavras que dá para entender.</p></li>
+        <li data-need="{{nota}}"><h3>Nota {{nota}} no Google</h3><span class="n">03</span><p>{{avaliacoes}} pessoas já avaliaram o atendimento.</p></li>
+        <li><h3>Perto de você</h3><span class="n">04</span><p>Atendimento em <span class="js-local">{{cidade}}</span> e pelo WhatsApp.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="visita" id="visita" data-need="{{endereco}}">
+    <div class="wrap grade">
+      <div class="revela">
+        <p class="sobretitulo">Onde fica</p>
+        <h2>Atendimento em <span class="js-bairro">{{cidade}}</span></h2>
+        <dl>
+          <div><dt>Endereço</dt><dd>{{endereco}}</dd></div>
+          <div data-need="{{telefone}}"><dt>Telefone</dt><dd><a class="js-tel" href="#">{{telefone}}</a></dd></div>
+        </dl>
+        <a class="btn btn-vinho" href="{{maps_link}}" target="_blank" rel="noopener">Abrir no Google Maps</a>
+      </div>
+      <div class="foto revela"><img class="js-foto" data-i="1" alt="" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <div class="mono revela">{{iniciais}}</div>
+      <h2 class="revela">Converse com {{nome}} hoje</h2>
+      <p class="revela">A primeira conversa é pelo WhatsApp, sem compromisso.</p>
+      <a class="btn btn-zap js-zap revela" href="{{whatsapp_link}}" target="_blank" rel="noopener"><span data-t="cta">Chamar no WhatsApp</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><strong>{{nome}}</strong> · {{categoria}} · {{cidade}}</span>
+    <span>© {{ano}} · Fotos ilustrativas: StockSnap (CC0)</span>
+  </div>
+</footer>
+
+<div class="barra-m">
+  <a class="btn btn-zap js-zap" href="{{whatsapp_link}}" target="_blank" rel="noopener"><span data-t="cta">Chamar no WhatsApp</span></a>
+  <a class="btn btn-linha" href="{{maps_link}}" target="_blank" rel="noopener" style="flex:none">Mapa</a>
+</div>
+<!--RAMOS-->
+</body>
+</html>
