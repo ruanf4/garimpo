@@ -24,7 +24,7 @@ Acha o negócio, gera a prévia, conversa no WhatsApp, rastreia o clique e cobra
 
 </div>
 
-> **Sobre esta versão.** Este repositório é uma versão modificada do [Garimpo](https://github.com/matheusmongarde/garimpo), criado por Matheus Mongarde (licença MIT). Além do original, ela traz: criador de prévias com IA sobre modelos prontos (inclusive importados do Figma), publicação das prévias no Cloudflare Pages e um vendedor IA que conversa no WhatsApp.
+> **Sobre esta versão.** Este repositório é uma versão modificada do [Garimpo](https://github.com/matheusmongarde/garimpo), criado por Matheus Mongarde (licença MIT). Além do original, ela traz: criador de prévias com IA (o Claude desenha a página de cada negócio com as fotos do Google Maps, usando layouts importados do Figma como referência), geração de prévias em lote na Esteira, publicação também na Netlify e um vendedor IA que conversa e faz follow-up no WhatsApp. A publicação no Cloudflare Pages já vem do original.
 >
 > **Antes de usar o vendedor IA**, preencha com os seus dados:
 > - `skills/12-dna-voz/SKILL.md` — quem você é, seu tom de voz e o que a IA pode ou não dizer (é um modelo, troque o que está entre colchetes);
@@ -49,7 +49,7 @@ Dentro do sistema, a seção **Pedágio** tem os mesmos links. E se o Garimpo te
 Precisa do [Node.js 20.19+](https://nodejs.org) (Mac, Windows ou Linux).
 
 ```bash
-git clone https://github.com/matheusmongarde/garimpo.git
+git clone https://github.com/ruanf4/garimpo.git
 cd garimpo
 npm install
 npm run setup     # escolhe o banco, gera o .env, instala Rastro e WhatsApp
